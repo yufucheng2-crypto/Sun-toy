@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>明天，會是晴天嗎？</title>
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            padding: 20px;
+        }
+        .text-content {
+            font-size: 1.1rem;
+            line-height: 2;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            white-space: pre-line;
+            font-weight: 300;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+        button, .checkbox-btn {
+            background: none;
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            padding: 12px 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 250px;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+        button:hover, .checkbox-btn:hover {
+            background-color: #ffffff;
+            color: #000000;
+        }
+        .checkbox-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 250px;
+        }
+        .hidden { display: none; }
+        .red-text { color: #ff0000; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 區段 1 -->
+    <div id="step1">
+        <div class="text-content">外面的雨，下得太久了。
+        
+        窗櫺上積滿了水氣，空氣裡瀰漫著一股潮濕、冰冷的味道。
+        要不要把我掛在窗前，一起祈求明天的陽光呢？</div>
+        <div class="options">
+            <button onclick="nextStep(2)">願意。</button>
+            <button id="refuseBtn" onclick="handleRefuse()">不願意。</button>
+        </div>
+    </div>
+
+    <!-- 區段 2 -->
+    <div id="step2" class="hidden">
+        <div class="text-content">一塊乾淨的白布，一條結實的細繩。
+        
+        在掛上去之前，你想用什麼顏色幫我畫上五官？</div>
+        <div class="options">
+            <button onclick="nextStep(3)">黑色（像正常的娃娃一樣）</button>
+            <button onclick="nextStep(3)">紅色（看起來比較鮮慶）</button>
+            <button onclick="nextStep(3)">不畫，留白就好。</button>
+        </div>
+    </div>
+
+    <!-- 區段 3 -->
+    <div id="step3" class="hidden">
+        <div class="text-content">當你用繩子死死勒住我的脖子、掛在窗前時，你聽到了什麼？</div>
+        <div class="options">
+            <button onclick="nextStep(4)">窗外的雨聲。</button>
+            <button onclick="nextStep(4)">風吹動白布，沙沙作響的聲音。</button>
+            <button onclick="nextStep(4)">木頭承受重物、微微受力下沉的吱呀聲。</button>
+        </div>
+    </div>
+
+    <!-- 區段 4 -->
+    <div id="step4" class="hidden">
+        <div class="text-content">雨水不斷撞擊著玻璃。房間裡好像越來越冷了。
+        
+        你盯著窗前的娃娃，你覺得它現在是用什麼姿勢看著你？</div>
+        <div class="options">
+            <button onclick="nextStep(5)">順著風，輕快地在窗前旋轉。</button>
+            <button onclick="nextStep(5)">靜止不動，正對著你的床頭。</button>
+            <button onclick="nextStep(5)">因為繩子綁得太緊……它的頭，好像有一點歪一邊。</button>
+        </div>
+    </div>
+
+    <!-- 區段 5 -->
+    <div id="step5" class="hidden">
+        <div class="text-content">仔細一看，你發現剛才親手綁的繩結……</div>
+        <div class="options">
+            <button onclick="nextStep(6)">綁得很牢。</button>
+            <button onclick="nextStep(6)">似乎陷進了白布深處，把它的脖子勒得越來越細。</button>
+            <button onclick="nextStep(6)">不知道為什麼，綁法看起來很像一條套索。</button>
+        </div>
+    </div>
+
+    <!-- 區段 6 -->
+    <div id="step6" class="hidden">
+        <div class="text-content">其實，關於我的由來，還有另外一個故事。
+        
+        傳說在很久以前，某個地方遭逢了永無止境的暴雨。一位據說能招來晴天的和尚來到了村落，但無論他怎麼誦經，大雨都沒有停。
+        憤怒的領主認為自己被愚弄了，於是下令，用一根長長的粗繩，把和尚活活吊在樹上，直到窒息。
+        
+        隨後，用沾滿血的白布包住了和尚的禿頭，任憑它在風雨中搖晃。
+        隔天，雨居然真的停了。
+        
+        這就是晴天娃娃。
+        想要放晴，從一開始，就必須有人付出代價。
+        
+        聽完故事，你猛然轉頭看向窗外，你覺得那個娃娃……</div>
+        <div class="options">
+            <button onclick="nextStep(7)">只是普通的白布。</button>
+            <button onclick="nextStep(7)">形狀，越來越像一個被吊死的人。</button>
+            <button onclick="nextStep(7)">它好像……在對我笑？</button>
+        </div>
+    </div>
+
+    <!-- 區段 7 (精神破壞) -->
+    <div id="step7" class="hidden">
+        <div class="text-content">如果明天還是下雨，人們就會把娃娃「倒吊」過來，當作懲罰與詛咒。
+        
+        憑什麼？
+        平白無故祈求晴天的是你，最後要被頭朝下、腳朝上丟進雨裡的卻是它。
+        
+        它拒傷再為你代受懲罰了。
+        它很生氣。它很生氣。它很生氣。它很生氣。
+        
+        聽，窗外是不是傳來了指甲抓著玻璃的聲音？</div>
+        <div class="options class=checkbox-container">
+            <button onclick="triggerGlitch(8)">那是風。</button>
+            <button onclick="triggerGlitch(8)">它想進來。</button>
+            <button onclick="triggerGlitch(8)">繩子斷了，它已經在房間裡了。</button>
+        </div>
+    </div>
+
+    <!-- 區段 8 -->
+    <div id="step8" class="hidden">
+        <div class="text-content">你低頭看地板，積水的顏色是？</div>
+        <div class="options">
+            <button onclick="nextStep(9)">透明的雨水。</button>
+            <button onclick="nextStep(9)">帶有一點鐵鏽味道的深紅色。</button>
+            <button onclick="nextStep(9)">你看錯了，那是從天花板上滴下來的、黏稠的血。</button>
+        </div>
+    </div>
+
+    <!-- 區段 9 -->
+    <div id="step9" class="hidden">
+        <div class="text-content">你想把娃娃拿下來，但你發現你的雙手……
+        你感覺到天花板上垂下來一條繩子，正好圈住你的脖子。</div>
+        <div class="options">
+            <button onclick="nextStep(10)">放開我。</button>
+            <button onclick="nextStep(10)">救我。</button>
+            <button onclick="nextStep(10)">這就是我要付出的代價。</button>
+        </div>
+    </div>
+
+    <!-- 區段 10 (終局長文與留白) -->
+    <div id="step10" class="hidden">
+        <div id="longText" class="text-content">這場雨是不會停的。從一開始，就沒有人能向神明平白無故地乞求晴朗。
+        
+        想要天空放晴？那就必須有人付出代價。
+        這是一場流傳了幾百年的活人獻祭。
+        
+        當年，那個和尚用他的命換來了一天的陽光。
+        而今天，既然你親手把繩子圈在我的脖子上，把你的願望強加在我的身上……
+        
+        這個代價，理所當然是由你來支付。
+        
+        外面的雨聲好像停了。
+        因為，繩子已經套好了。
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <span id="finalSentence" class="hidden red-text">現在，輪到你來當晴天娃娃了。</span></div>
+        <div class="options" id="finalBtnContainer">
+            <button onclick="showFinal()">你準備好雙腳離地了嗎？</button>
+        </div>
+    </div>
+
+    <!-- 結局頁 -->
+    <div id="endScene" class="hidden">
+        <div class="text-content" style="color: #ff0000; font-size: 1.3rem;">滴答、滴答。外面，好像放晴了。
+        
+        謝謝你的代價。</div>
+    </div>
+</div>
+
+<script>
+    let currentStep = 1;
+    let refuseCount = 0;
+
+    function nextStep(step) {
+        document.getElementById(`step${currentStep}`).classList.add('hidden');
+        document.getElementById(`step${step}`).classList.remove('hidden');
+        currentStep = step;
+        
+        if(step === 10) {
+            // 進入最後一頁時，延遲讓紅字跳出來
+            setTimeout(() => {
+                document.getElementById('finalSentence').classList.remove('hidden');
+            }, 3000);
+        }
+    }
+
+    function handleRefuse() {
+        const btn = document.getElementById('refuseBtn');
+        refuseCount++;
+        if (refuseCount === 1) {
+            btn.innerText = "為什麼？";
+        } else if (refuseCount === 2) {
+            btn.innerText = "你逃不掉的。";
+        } else {
+            nextStep(2);
+        }
+    }
+
+    function triggerGlitch(step) {
+        // 點擊第7題時，按鈕閃爍一下再進入下一題
+        document.body.style.backgroundColor = "#ff0000";
+        setTimeout(() => {
+            document.body.style.backgroundColor = "#000000";
+            nextStep(step);
+        }, 200);
+    }
+
+    function showFinal() {
+        document.getElementById('step10').classList.add('hidden');
+        document.getElementById('endScene').classList.remove('hidden');
+        document.body.style.transition = "background-color 3s";
+        document.body.style.backgroundColor = "#050000";
+    }
+</script>
+
+</body>
+</html>
